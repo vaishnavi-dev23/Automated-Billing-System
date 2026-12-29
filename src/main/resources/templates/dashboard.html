@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Automated Billing System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="dashboard-body">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>₹ Billing System</h2>
+            <p>Business Management</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a th:href="@{/dashboard}" class="active">
+                Dashboard
+            </a>
+
+            <a th:href="@{/customers}">
+                Manage Customers
+            </a>
+
+            <a th:if="${isAdmin}" th:href="@{/products}">
+                Manage Products
+            </a>
+
+            <a th:href="@{/invoices}">
+                Manage Invoices
+            </a>
+
+            <a th:if="${isAdmin}" th:href="@{/reports}">
+                Sales Reports
+            </a>
+
+            <a th:if="${isAdmin}" th:href="@{/admin/staff}">
+                Manage Staff
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Automated Billing System</p>
+            </div>
+
+            <span class="role-badge"
+                  th:text="${isAdmin ? 'Administrator' : 'Staff'}">
+            </span>
+        </header>
+
+        <section th:if="${isAdmin}">
+
+            <h2>Business Overview</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Customers</p>
+                    <h2 th:text="${statistics.totalCustomers}"></h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h2 th:text="${statistics.totalProducts}"></h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Invoices</p>
+                    <h2 th:text="${statistics.totalInvoices}"></h2>
+                </div>
+
+                <div class="stat-card sales-card">
+                    <p>Total Sales</p>
+                    <h2>₹ <span th:text="${statistics.totalSales}"></span></h2>
+                </div>
+
+                <div class="stat-card received-card">
+                    <p>Total Received</p>
+                    <h2>₹ <span th:text="${statistics.totalReceived}"></span></h2>
+                </div>
+
+                <div class="stat-card outstanding-card">
+                    <p>Total Outstanding</p>
+                    <h2>₹ <span th:text="${statistics.totalOutstanding}"></span></h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="quick-actions">
+
+            <h2>Quick Actions</h2>
+
+            <div class="action-grid">
+
+                <a th:href="@{/customers/add}" class="action-card">
+                    <h3>Add Customer</h3>
+                    <p>Register a new customer</p>
+                </a>
+
+                <a th:if="${isAdmin}"
+                   th:href="@{/products/add}" class="action-card">
+                    <h3>Add Product</h3>
+                    <p>Add products to inventory</p>
+                </a>
+
+                <a th:href="@{/invoices/create}" class="action-card">
+                    <h3>Create Invoice</h3>
+                    <p>Generate a new customer invoice</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            Automated Billing System | Business Management
+        </footer>
+
+    </main>
+
+</body>
+</html>
+

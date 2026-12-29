@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers | Automated Billing System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Customer Management</h1>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+    <a th:href="@{/customers/add}">Add Customer</a>
+
+    <br><br>
+
+    <form th:action="@{/customers}" method="get">
+        <input type="text" name="keyword"
+               th:value="${keyword}"
+               placeholder="Search by customer name">
+
+        <button type="submit">Search</button>
+
+        <a th:href="@{/customers}">Reset</a>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Mobile Number</th>
+                <th>Address</th>
+                <th>GST Number</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="customer : ${customers}">
+
+                <td th:text="${customer.id}"></td>
+                <td th:text="${customer.fullName}"></td>
+                <td th:text="${customer.email}"></td>
+                <td th:text="${customer.mobileNumber}"></td>
+                <td th:text="${customer.address}"></td>
+                <td th:text="${customer.gstNumber}"></td>
+
+                <td>
+                    <a th:href="@{/customers/edit/{id}(id=${customer.id})}">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/customers/delete/{id}(id=${customer.id})}"
+                          method="post"
+                          style="display:inline"
+                          onsubmit="return confirm('Delete this customer?');">
+
+                        <button type="submit">Delete</button>
+
+                    </form>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(customers)}">
+                <td colspan="7">No customers found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

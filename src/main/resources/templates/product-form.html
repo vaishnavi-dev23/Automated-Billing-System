@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Form | Automated Billing System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1 th:text="${product.id == null ? 'Add Product' : 'Edit Product'}"></h1>
+
+    <form th:action="@{/products/save}"
+          th:object="${product}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Product Name:</label>
+        <input type="text" th:field="*{productName}"
+               maxlength="150" required>
+
+        <br><br>
+
+        <label>Product Code:</label>
+        <input type="text" th:field="*{productCode}"
+               maxlength="50" required>
+
+        <br><br>
+
+        <label>Description:</label>
+        <textarea th:field="*{description}"
+                  maxlength="500"></textarea>
+
+        <br><br>
+
+        <label>Unit Price (₹):</label>
+        <input type="number" th:field="*{unitPrice}"
+               min="0" step="0.01" required>
+
+        <br><br>
+
+        <label>Stock Quantity:</label>
+        <input type="number" th:field="*{stockQuantity}"
+               min="0" step="1" required>
+
+        <br><br>
+
+        <label>GST Rate (%):</label>
+        <input type="number" th:field="*{gstRate}"
+               min="0" max="100" step="0.01" required>
+
+        <br><br>
+
+        <label>Active:</label>
+        <input type="checkbox" th:field="*{active}">
+
+        <br><br>
+
+        <button type="submit">Save Product</button>
+
+        <a th:href="@{/products}">Cancel</a>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Invoice Management</h1>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+
+    <br><br>
+
+    <a th:href="@{/invoices/create}">Create Invoice</a>
+
+    <br><br>
+    
+    <form th:action="@{/invoices}" method="get">
+
+    <input type="text"
+           name="keyword"
+           th:value="${keyword}"
+           placeholder="Search Invoice or Customer">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<br>
+
+<form th:action="@{/invoices}" method="get">
+
+    <label>Payment Status:</label>
+
+    <select name="paymentStatus">
+
+        <option value="">All Statuses</option>
+
+        <option th:each="status : ${paymentStatuses}"
+                th:value="${status}"
+                th:text="${status}"
+                th:selected="${status == paymentStatus}">
+        </option>
+
+    </select>
+
+    <button type="submit">Filter</button>
+
+    <a th:href="@{/invoices}">Reset</a>
+
+</form>
+
+<br>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Invoice Number</th>
+                <th>Customer</th>
+                <th>Invoice Date</th>
+                <th>Grand Total (₹)</th>
+                <th>Payment Status</th>
+                <th>Invoice Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="invoice : ${invoices}">
+
+                <td th:text="${invoice.id}"></td>
+
+                <td th:text="${invoice.invoiceNumber}"></td>
+
+                <td th:text="${invoice.customer.fullName}"></td>
+
+                <td th:text="${#temporals.format(invoice.invoiceDate, 'dd-MM-yyyy HH:mm')}"></td>
+
+                <td th:text="${invoice.grandTotal}"></td>
+
+                <td th:text="${invoice.paymentStatus}"></td>
+
+                <td th:text="${invoice.invoiceStatus}"></td>
+
+                <td>
+                    <a th:href="@{/invoices/view/{id}(id=${invoice.id})}">
+                        View
+                    </a>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(invoices)}">
+                <td colspan="8">No invoices found.</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</body>
+</html>

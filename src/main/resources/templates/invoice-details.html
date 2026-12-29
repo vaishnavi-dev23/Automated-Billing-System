@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    
+    <style>
+    @media print {
+
+        button, a {
+            display: none !important;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        tr {
+            break-inside: avoid;
+        }
+
+        h1 {
+            text-align: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <h1>Invoice Details</h1>
+      <button type="button" onclick="window.print()">
+      Print / Save as PDF
+    </button>
+
+    <br><br>
+
+    <a th:href="@{/invoices}">Back to Invoices</a>
+
+    <hr>
+
+    <p>Invoice Number:
+        <span th:text="${invoice.invoiceNumber}"></span>
+    </p>
+
+    <p>Customer:
+        <span th:text="${invoice.customer.fullName}"></span>
+    </p>
+
+    <p>Invoice Date:
+        <span th:text="${#temporals.format(invoice.invoiceDate, 'dd-MM-yyyy HH:mm')}"></span>
+    </p>
+
+    <p>Invoice Status:
+        <span th:text="${invoice.invoiceStatus}"></span>
+    </p>
+
+    <p>Payment Status:
+        <span th:text="${invoice.paymentStatus}"></span>
+    </p>
+
+    <h2>Invoice Items</h2>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Price (₹)</th>
+                <th>Discount (₹)</th>
+                <th>GST (%)</th>
+                <th>GST Amount (₹)</th>
+                <th>Total (₹)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.productName}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.unitPrice}"></td>
+                <td th:text="${item.discountAmount}"></td>
+                <td th:text="${item.gstRate}"></td>
+                <td th:text="${item.gstAmount}"></td>
+                <td th:text="${item.lineTotal}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Invoice Summary</h2>
+
+    <p>Subtotal: ₹
+        <span th:text="${invoice.subtotal}"></span>
+    </p>
+
+    <p>Total Discount: ₹
+        <span th:text="${invoice.discountAmount}"></span>
+    </p>
+
+    <p>Total GST: ₹
+        <span th:text="${invoice.gstAmount}"></span>
+    </p>
+
+    <h3>Grand Total: ₹
+        <span th:text="${invoice.grandTotal}"></span>
+    </h3>
+
+    <p>Paid Amount: ₹
+        <span th:text="${invoice.paidAmount}"></span>
+    </p>
+
+    <p>Due Amount: ₹
+        <span th:text="${invoice.grandTotal - invoice.paidAmount}"></span>
+    </p>
+    
+    <hr>
+
+    <a th:if="${invoice.invoiceStatus.name() == 'ISSUED'
+           and invoice.grandTotal > invoice.paidAmount}"
+     th:href="@{/payments/add/{id}(id=${invoice.id})}">
+
+     Record Payment
+
+</a>
+
+<hr>
+
+<h2>Payment History</h2>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+        <tr>
+            <th>Payment ID</th>
+            <th>Payment Date</th>
+            <th>Amount (₹)</th>
+            <th>Payment Method</th>
+            <th>Transaction Reference</th>
+            <th>Received By</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr th:each="payment : ${payments}">
+
+            <td th:text="${payment.id}"></td>
+
+            <td th:text="${#temporals.format(payment.paymentDate, 'dd-MM-yyyy HH:mm')}"></td>
+
+            <td th:text="${payment.amount}"></td>
+
+            <td th:text="${payment.paymentMethod}"></td>
+
+            <td th:text="${payment.transactionReference}"></td>
+
+            <td th:text="${payment.receivedBy.fullName}"></td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(payments)}">
+            <td colspan="6">No payments recorded.</td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

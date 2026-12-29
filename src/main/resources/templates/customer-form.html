@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Form | Automated Billing System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1 th:text="${customer.id == null ? 'Add Customer' : 'Edit Customer'}"></h1>
+
+    <form th:action="@{/customers/save}"
+          th:object="${customer}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Full Name:</label>
+        <input type="text" th:field="*{fullName}"
+               maxlength="100" required>
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}"
+               maxlength="150">
+
+        <br><br>
+
+        <label>Mobile Number:</label>
+        <input type="tel" th:field="*{mobileNumber}"
+               maxlength="15" required>
+
+        <br><br>
+
+        <label>Address:</label>
+        <textarea th:field="*{address}"
+                  maxlength="500"></textarea>
+
+        <br><br>
+
+        <label>GST Number:</label>
+        <input type="text" th:field="*{gstNumber}"
+               maxlength="15">
+
+        <br><br>
+
+        <button type="submit">Save Customer</button>
+
+        <a th:href="@{/customers}">Cancel</a>
+
+    </form>
+
+</body>
+</html>

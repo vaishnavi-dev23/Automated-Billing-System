@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Error | Automated Billing System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <h1>Something Went Wrong</h1>
+
+    <p style="color: red;"
+       th:text="${errorMessage}">
+    </p>
+
+    <button onclick="history.back()">Go Back</button>
+
+    <br><br>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Payment</title>
+</head>
+<body>
+
+    <h1>Record Payment</h1>
+
+    <p>Invoice Number:
+        <span th:text="${invoice.invoiceNumber}"></span>
+    </p>
+
+    <p>Grand Total: ₹
+        <span th:text="${invoice.grandTotal}"></span>
+    </p>
+
+    <p>Paid Amount: ₹
+        <span th:text="${invoice.paidAmount}"></span>
+    </p>
+
+    <p>Due Amount: ₹
+        <span th:text="${invoice.grandTotal - invoice.paidAmount}"></span>
+    </p>
+
+    <hr>
+
+    <form th:action="@{/payments/save}"
+          th:object="${paymentDto}" method="post">
+
+        <input type="hidden" th:field="*{invoiceId}">
+
+        <label>Payment Amount (₹):</label>
+        <input type="number"
+               th:field="*{amount}"
+               min="0.01"
+               step="0.01"
+               th:max="${invoice.grandTotal - invoice.paidAmount}"
+               required>
+
+        <br><br>
+
+        <label>Payment Method:</label>
+
+        <select th:field="*{paymentMethod}" required>
+
+            <option value="">Select Payment Method</option>
+
+            <option th:each="method : ${paymentMethods}"
+                    th:value="${method}"
+                    th:text="${method}">
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label>Transaction Reference:</label>
+
+        <input type="text"
+               th:field="*{transactionReference}"
+               maxlength="100">
+
+        <br><br>
+
+        <button type="submit">Save Payment</button>
+
+        <a th:href="@{/invoices/view/{id}(id=${invoice.id})}">
+            Cancel
+        </a>
+
+    </form>
+
+</body>
+</html>

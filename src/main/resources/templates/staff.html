@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Staff Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h1>Staff Management</h1>
+
+<a th:href="@{/dashboard}">Back to Dashboard</a>
+<br><br>
+
+<a th:href="@{/admin/staff/add}">Add Staff</a>
+<br><br>
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="staff : ${staffList}">
+            <td th:text="${staff.id}"></td>
+            <td th:text="${staff.fullName}"></td>
+            <td th:text="${staff.email}"></td>
+            <td th:text="${staff.role}"></td>
+            <td th:text="${staff.active ? 'Active' : 'Inactive'}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(staffList)}">
+            <td colspan="5">No staff accounts found.</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
